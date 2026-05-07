@@ -30,7 +30,15 @@ class AuthUseCase {
 
     // Generamos el JWT si la contraseña es correcta
     const token = this.authService.generateToken({ id_usuario: user.id_usuario, nombre: user.nombre, rol: user.rol });
-    return { token };
+    return { 
+      token, 
+      usuario: {
+        id_usuario: user.id_usuario,
+        nombre: user.nombre,
+        correo: user.correo,
+        rol: user.rol
+      }
+    };
   }
 }
 
